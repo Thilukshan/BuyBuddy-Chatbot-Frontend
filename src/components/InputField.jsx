@@ -23,18 +23,18 @@ const InputField = ({ setChatBegin, setMessages }) => {
   };
 
   return (
-    <div className="flex items-start justify-center h-[10vh] w-full ">
-      <div className="flex items-center gap-2 w-[30vw] fixed bottom-12 bg-white rounded-full p-1 border border-(--text-main)">
+    <div className="flex items-start justify-end w-full pt-10">
+      <div className="flex items-center gap-2 w-full bg-gray-100 rounded-xl p-1 border border-gray-500">
         <div
           ref={inputRef}
-          className="flex-1 min-h-6 max-h-[100px] px-4 py-2 rounded-2xl overflow-y-auto outline-none text-base leading-[1.3rem] content-editable"
+          className="flex-1 min-h-6 max-h-[100px] px-4 py-2 rounded-l overflow-y-auto outline-none text-base leading-[1.3rem] content-editable"
           contentEditable
           data-placeholder="Type Something..."
           onKeyDown={handleKeyDown}
           spellCheck={false}
         ></div>
         <button
-          className="w-10 h-10 rounded-full flex justify-center items-center bg-(--text-main) text-white cursor-pointer border-none"
+          className="w-10 h-10 rounded-xl flex justify-center items-center bg-blue-500 text-white cursor-pointer border-none"
           onClick={handleSubmit}
         >
           <FontAwesomeIcon icon={faPaperPlane} />

@@ -9,7 +9,7 @@ const BotBubble = ({ text }) => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="bg-white border rounded-[2rem_2rem_2rem_0] px-4 py-2 self-start max-w-full"
+            className="bg-gray-100 border border-gray-300 rounded-[1rem_1rem_1rem_0] px-4 py-2 self-start max-w-full"
         >
             <ReactMarkdown
                 components={{

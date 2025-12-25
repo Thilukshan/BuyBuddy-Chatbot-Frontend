@@ -20,14 +20,16 @@ const ChatPage = () => {
     const [messages, setMessages] = useState([]);
 
     useEffect(() => {
-
-        if(thinking) return;
+        if (thinking) return;
         setThinking(true);
 
         console.log(messages);
 
         const handleNewMessage = async () => {
-            if (!messages.length || messages[messages.length - 1]?.role === "ai") {
+            if (
+                !messages.length ||
+                messages[messages.length - 1]?.role === "ai"
+            ) {
                 setThinking(false);
                 return;
             }
@@ -71,9 +73,8 @@ const ChatPage = () => {
                         console.log("Done");
                     }
 
-                    
                     for (const parsedLine of parsedLines) {
-                      console.log(parsedLine);
+                        console.log(parsedLine);
                         setMessages((prev) => {
                             setThinking(false);
                             const lastMessage = prev[prev.length - 1];
@@ -83,9 +84,15 @@ const ChatPage = () => {
                                     ...lastMessage,
                                     text: lastMessage.text + parsedLine,
                                 };
-                                return [...prev.slice(0, -1), updatedLastMessage];
+                                return [
+                                    ...prev.slice(0, -1),
+                                    updatedLastMessage,
+                                ];
                             } else {
-                                return [...prev, { role: "ai", text: parsedLine }];
+                                return [
+                                    ...prev,
+                                    { role: "ai", text: parsedLine },
+                                ];
                             }
                         });
                     }
@@ -107,82 +114,100 @@ const ChatPage = () => {
     };
 
     return (
-        <div className="h-screen w-screen flex flex-col items-center bg-white">
-            <div className="flex w-full h-[calc(90vh-4rem)] justify-center items-center bg-white overflow-y-scroll animatedContainer">
-                <AnimatePresence mode="wait">
-                    {!chatBegin ? (
-                        <motion.div
-                            key="hero"
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <Hero setMessages={setMessages} setChatBegin={setChatBegin} />
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="chatArea"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.5 }}
-                            className="w-full h-full"
-                        >
-                            <button
-                                onClick={() => {
-                                    setChatBegin(false);
-                                    setMessages([]);
-                                }}
-                                className="absolute top-4 left-4 bg-(--text-main) text-white px-4 py-2 rounded-full border-none cursor-pointer"
-                            >
-                                Clear chat
-                            </button>
-
-                            <button
-                                onClick={() => {
-                                    setChatBegin(false);
-                                }}
-                                className="absolute top-18 left-4 bg-(--text-main) text-white px-4 py-2 rounded-full border-none cursor-pointer"
-                            >
-                                Show Suggestions
-                            </button>
-
-                            <div
-                                ref={chatAreaRef}
-                                className="w-full h-full overflow-y-scroll flex justify-center items-start pt-10 animatedContainer"
-                            >
-                                <ChatArea
-                                    messages={messages}
-                                    thinking={thinking}
-                                    scrollToBottom={scrollToBottom}
-                                    setChatBegin={setChatBegin}
-                                    setMessages={setMessages}
-                                />
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+        <>
+            <div className="h-[8vh] w-full px-12 flex items-center gap-3 border-b border-gray-200 shadow-sm">
+                <img
+                    className="h-[25%] w-auto object-contain"
+                    src="logo.png"
+                    alt="logo"
+                />
+                <h1 className="font-semibold text-[--text-main] text-xl">
+                    BuyBuddy
+                </h1>
             </div>
 
-            <InputField setChatBegin={setChatBegin} setMessages={setMessages} messages={messages} />
-            <style>
-                {`
-          .animatedContainer::-webkit-scrollbar {
-            width: 5px;
-          }
+            <div className="h-[84vh] w-screen flex flex-col items-center bg-white">
+                <div className="flex w-full h-full justify-center items-center bg-white overflow-y-scroll animatedContainer">
+                    <AnimatePresence mode="wait">
+                        {!chatBegin ? (
+                            <motion.div
+                                key="hero"
+                                initial={{ opacity: 0, y: -20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.5 }}
+                            >
+                                <Hero
+                                    setMessages={setMessages}
+                                    setChatBegin={setChatBegin}
+                                    messages={messages}
+                                />
+                            </motion.div>
+                            
+                        ) : (
+                            <motion.div
+                                key="chatArea"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.5 }}
+                                className="w-full h-full"
+                            >
+                                <button
+                                    onClick={() => {
+                                        setChatBegin(false);
+                                        setMessages([]);
+                                    }}
+                                    className="absolute bottom-18 left-4 bg-blue-500 text-white px-4 py-2 rounded-full border-none cursor-pointer"
+                                >
+                                    Clear chat
+                                </button>
 
-          .animatedContainer::-webkit-scrollbar-track {
-            background: transparent;
-          }
+                                <button
+                                    onClick={() => {
+                                        setChatBegin(false);
+                                    }}
+                                    className="absolute bottom-4 left-4 bg-blue-500 text-white px-4 py-2 rounded-full border-none cursor-pointer"
+                                >
+                                    Show Suggestions
+                                </button>
 
-          .animatedContainer::-webkit-scrollbar-thumb {
-            background: var(--text-light);
-            border-radius: 4px;
-          }
-        `}
-            </style>
-        </div>
+                                <div
+                                    ref={chatAreaRef}
+                                    className="w-full h-full overflow-y-scroll flex justify-center items-start pt-10 animatedContainer"
+                                >
+                                    <ChatArea
+                                        messages={messages}
+                                        thinking={thinking}
+                                        scrollToBottom={scrollToBottom}
+                                        setChatBegin={setChatBegin}
+                                        setMessages={setMessages}
+                                    />
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                    
+                </div>
+                
+                <style>
+                    {`
+                        .animatedContainer::-webkit-scrollbar {
+                            width: 5px;
+                        }
+
+                        .animatedContainer::-webkit-scrollbar-track {
+                            background: transparent;
+                        }
+
+                        .animatedContainer::-webkit-scrollbar-thumb {
+                            background: var(--text-light);
+                            border-radius: 4px;
+                        }
+                    `}
+                </style>
+            </div>
+        </>
     );
 };
 
